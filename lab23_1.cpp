@@ -36,15 +36,24 @@ void importDataFromFile(string filename, vector<string>& names, vector<int>& sco
     }
 }
 
-void getCommand(){
-    
+void getCommand(string& command, string& key){
+    cout << "Please input your command:\n";
+    cin >> command >> key;
 }
 
-void searchName(){
-
+void searchName(vector<string> names, vector<int> scores, vector<char> grades, string key){
+    int size = names.size();
+    cout << "---------------------------------\n";
+    for (int i = 0; i < size; i++){
+        if (toUpperStr(names[i]) == key){
+            cout << names[i] << "'s score = " << scores[i] << endl;
+            cout << names[i] << "'s grade = " << grades[i] << endl;
+        }
+    }
+    cout << "---------------------------------\n";
 }
 
-void searchGrade(){
+void searchGrade(vector<string> names, vector<int> scores, vector<char> grades, string key){
 
 }
 
@@ -56,20 +65,20 @@ int main(){
     vector<char> grades; 
     importDataFromFile(filename, names, scores, grades);
     
-    // do{
-    //     string command, key;
-    //     getCommand(command,key);
-    //     command = toUpperStr(command);
-    //     key = toUpperStr(key);
-    //     if(command == "EXIT") break;
-    //     else if(command == "GRADE") searchGrade(names, scores, grades, key);
-    //     else if(command == "NAME") searchName(names, scores, grades, key);
-    //     else{
-    //         cout << "---------------------------------\n";
-    //         cout << "Invalid command.\n";
-    //         cout << "---------------------------------\n";
-    //     }
-    // }while(true);
+    do{
+        string command, key;
+        getCommand(command,key);
+        command = toUpperStr(command);
+        key = toUpperStr(key);
+        if(command == "EXIT") break;
+        else if(command == "GRADE") searchGrade(names, scores, grades, key);
+        else if(command == "NAME") searchName(names, scores, grades, key);
+        else{
+            cout << "---------------------------------\n";
+            cout << "Invalid command.\n";
+            cout << "---------------------------------\n";
+        }
+    }while(true);
     
     return 0;
 }
