@@ -38,23 +38,44 @@ void importDataFromFile(string filename, vector<string>& names, vector<int>& sco
 
 void getCommand(string& command, string& key){
     cout << "Please input your command:\n";
-    cin >> command >> key;
+
+    string cmd_line;
+    char cmd[16], ky[64];
+    getline(cin >> ws, cmd_line);
+
+    sscanf (cmd_line.c_str(), "%s %[^\n]", cmd, ky);
+
+    command = cmd;
+    key = ky;
 }
 
-void searchName(vector<string> names, vector<int> scores, vector<char> grades, string key){
+void searchName(const vector<string>& names, const vector<int>& scores, const vector<char>& grades, string key){
     int size = names.size();
+    int name_found = 0;
     cout << "---------------------------------\n";
     for (int i = 0; i < size; i++){
         if (toUpperStr(names[i]) == key){
             cout << names[i] << "'s score = " << scores[i] << endl;
             cout << names[i] << "'s grade = " << grades[i] << endl;
+            name_found++;
         }
     }
+    if (name_found == 0) cout << "Cannot found.\n";
     cout << "---------------------------------\n";
 }
 
-void searchGrade(vector<string> names, vector<int> scores, vector<char> grades, string key){
-
+void searchGrade(const vector<string>& names, const vector<int>& scores, const vector<char>& grades, string key){
+    int size = names.size();
+    int grade_found = 0;
+    cout << "---------------------------------\n";
+    for (int i = 0; i < size; i++){
+        if (grades[i] == (key)[0]){
+            cout << names[i] << " (" << scores[i] << ")\n";
+            grade_found++;
+        }
+    }
+    if (grade_found == 0) cout << "Cannot found.\n";
+    cout << "---------------------------------\n";
 }
 
 
@@ -79,6 +100,5 @@ int main(){
             cout << "---------------------------------\n";
         }
     }while(true);
-    
     return 0;
 }
